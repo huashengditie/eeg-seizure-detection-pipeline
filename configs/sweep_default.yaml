@@ -1,0 +1,43 @@
+# One experiment = one config. No edited constants anywhere in src/.
+experiment: degradation_vs_warning
+
+detectors:
+  - name: eegwavenet
+    checkpoint_dir: ${EEGWAVENET_MODELS}
+    window_seconds: 4.0
+    stride_seconds: 1.0
+
+faults:
+  - name: channel_dropout
+    severities: [0.0, 0.25, 0.5, 0.75, 1.0]
+  - name: gain
+    severities: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+monitors:
+  - name: mmd
+    n_looks: 10
+    alpha: 0.05
+    n_boot: 1000
+    block_len: 32
+    spending: pocock
+    max_batch: 512
+  - name: channel_rms
+    n_looks: 10
+    alpha: 0.05
+    n_boot: 1000
+    block_len: 32
+  - name: score_moment
+    n_looks: 10
+    alpha: 0.05
+    n_boot: 1000
+    block_len: 32
+
+scoring:
+  # SzCORE challenge parameters, stated rather than inherited
+  tolerance_start_s: 30
+  tolerance_end_s: 60
+  min_overlap: 0
+  max_event_duration_s: 300
+  min_duration_between_events_s: 90
+
+seed: 2026
