@@ -1,0 +1,32 @@
+[project]
+name = "szrel"
+version = "0.1.0"
+description = "Reliability monitoring for patient-independent seizure detection"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "pyyaml>=6.0",
+    "timescoring>=0.0.7",
+    "epilepsy2bids>=0.0.7",
+]
+
+[project.optional-dependencies]
+# torch is separated because the monitor layer does not need it, and because
+# macOS x86-64 caps torch at 2.2.2, which in turn requires numpy<2. On Linux
+# use torch>=2.3 and numpy>=2 together.
+deep = ["torch>=2.2"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/szrel"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
