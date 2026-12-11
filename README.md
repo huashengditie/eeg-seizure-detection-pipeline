@@ -3,9 +3,7 @@
 `szrel` is a research prototype for evaluating whether a seizure detector's
 warnings track a measured drop in performance. The monitor and statistical
 checks below use **synthetic score streams**; this repository does not yet
-report a completed real-EEG degradation-versus-warning experiment. The
-EEGWaveNet adapter requires separately obtained upstream code and checkpoints.
-See [LIMITATIONS.md](LIMITATIONS.md) before interpreting any result.
+report a completed real-EEG degradation-versus-warning experiment.
 
 Can a machine-learning seizure detector be trusted to report its own failure?
 
