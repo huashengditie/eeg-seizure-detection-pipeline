@@ -1,9 +1,7 @@
 # EEG seizure detection pipeline — reliability monitoring
 
 `szrel` is a research prototype for evaluating whether a seizure detector's
-warnings track a measured drop in performance. The monitor and statistical
-checks below use **synthetic score streams**; this repository does not yet
-report a completed real-EEG degradation-versus-warning experiment.
+warnings track a measured drop in performance. 
 
 Can a machine-learning seizure detector be trusted to report its own failure?
 
